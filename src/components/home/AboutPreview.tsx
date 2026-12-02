@@ -8,7 +8,7 @@ import { useScrollReveal } from "@/hooks/useScrollReveal";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const iconMap: Record<string, React.ReactNode> = {
-  Eye: <Image src="/logo.png" alt="Logo" width={24} height={24} />,
+  Eye: <Image src="/logo-ha.png" alt="Logo" width={24} height={24} unoptimized className="logo-mark object-contain" />,
   Zap: <Zap className="w-6 h-6" />,
   FileText: <FileText className="w-6 h-6" />,
   Layers: <Layers className="w-6 h-6" />,

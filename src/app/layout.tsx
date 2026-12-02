@@ -20,9 +20,9 @@ export const metadata: Metadata = {
   description:
     "Digital portfolio for QA testing and software quality projects. 3rd-year IT student passionate about software testing.",
   icons: {
-    icon: [{ url: "/logo.png", type: "image/png" }],
-    shortcut: "/logo.png",
-    apple: "/logo.png",
+    icon: [{ url: "/logo-ha.png", type: "image/png" }],
+    shortcut: "/logo-ha.png",
+    apple: "/logo-ha.png",
   },
 };
 

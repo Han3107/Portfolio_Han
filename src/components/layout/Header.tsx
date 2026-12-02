@@ -10,7 +10,7 @@ import LanguageToggle from "@/components/ui/LanguageToggle";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const handleViewCV = () => {
-  window.open("/CTH_CV_Tester.pdf?v=20260616", "_blank");
+  window.open("/CaoThiHan_CV_TesterIntern.pdf", "_blank");
 };
 
 export default function Header() {
@@ -31,7 +31,7 @@ export default function Header() {
           href="/"
           className="flex items-center gap-2 text-2xl font-bold text-[var(--foreground)] no-underline"
         >
-          <Logo size={90} />
+          <Logo size={60} />
         </Link>
 
         {/* Desktop Nav */}

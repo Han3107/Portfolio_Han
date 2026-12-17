@@ -70,6 +70,57 @@ export const translations = {
           "Combining my observation skills with testing methodologies to ensure software quality, reliability, and seamless user experiences.",
       },
     ],
+    experience: {
+      label: "Work Experience",
+      title: "Current Role & Practical Experience",
+      description:
+        "Hands-on QA and Software Testing experience on production web and mobile products.",
+      statusActive: "Currently Working",
+      items: [
+        {
+          period: "06/2026 - Present",
+          role: "QA / Software Tester",
+          company: "TK Standard Technology Co., Ltd (TK Engineering)",
+          location: "Da Nang, Vietnam",
+          summary:
+            "Working on enterprise digital transformation and product engineering projects, ensuring software quality across web dashboards, mobile apps, and e-commerce storefronts.",
+          responsibilities: [
+            "Design manual test cases (Functional, UI/UX, Localization, Edge Cases) from SRS and Figma specs.",
+            "Execute testing, log bugs, and verify fixes via ClickUp across web and mobile releases.",
+            "Perform regression testing and collaborate closely with developers to ensure release quality.",
+          ],
+          projectsLabel: "Key Products Tested",
+          products: [
+            {
+              name: "InsideSync (Web & Mobile App)",
+              href: "https://dashboard-dev.insidesync.ai",
+              scope:
+                "Tested Calendar, AI Logics, Health, Health Circle, Onboarding, Profile, Offline state, and new UI layouts.",
+            },
+            {
+              name: "Golf E-Commerce Storefront",
+              href: "https://golf-ecommerce.pages.dev/shop",
+              scope:
+                "Tested UI/UX, shopping/checkout flows, and data synchronization between Contentful CMS, Shopify, and the storefront.",
+            },
+            {
+              name: "BDX - Business Digital Transformation Portal",
+              href: "https://bdx.tkstandardtech.com/",
+              scope:
+                "Tested UI/UX and core flows across Assessment tools, Solutions & Platforms, News & Stories, Search, Auth (Login/Register), and Localization.",
+            },
+          ],
+          tools: [
+            "Manual Testing",
+            "ClickUp",
+            "Figma",
+            "SRS Analysis",
+            "Regression Testing",
+            "Mobile & Web QA",
+          ],
+        },
+      ],
+    },
     techStack: {
       label: "My Tech Stack",
       title: "Tools & Technologies I Work With",
@@ -81,6 +132,24 @@ export const translations = {
       title: "Latest Projects That Recently Done",
       description:
         "Explore my recent projects showcasing software testing skills.",
+    },
+    github: {
+      title: "GitHub Stats",
+      chartTitle: "Monthly Contribution Activity",
+      chartPeriod: "451 contributions · 2026",
+      contributionsLabel: "Contributions (Last Year)",
+      projectsLabel: "Projects",
+      coreStackLabel: "Core Stack",
+      coreStackValue: "Manual Testing · Postman · Next.js · NestJS",
+      languagesTitle: "Most Used Languages",
+      viewProfile: "View Full Profile on GitHub",
+      scrollDetails: "Scroll to details",
+      levels: {
+        peak: "Peak",
+        high: "High",
+        moderate: "Moderate",
+        low: "Low",
+      },
     },
     certifications: {
       label: "Achievements",
@@ -281,6 +350,57 @@ export const translations = {
           "Kết hợp khả năng quan sát với phương pháp kiểm thử để nâng cao độ ổn định, độ tin cậy và trải nghiệm người dùng.",
       },
     ],
+    experience: {
+      label: "Kinh nghiệm làm việc",
+      title: "Công việc hiện tại & kinh nghiệm thực tế",
+      description:
+        "Kinh nghiệm kiểm thử phần mềm thực tế trên các sản phẩm web, mobile app và thương mại điện tử.",
+      statusActive: "Đang làm việc",
+      items: [
+        {
+          period: "06/2026 - Hiện tại",
+          role: "QA / Software Tester",
+          company: "TK Standard Technology Co., Ltd (TK Engineering)",
+          location: "Đà Nẵng, Việt Nam",
+          summary:
+            "Tham gia kiểm thử các sản phẩm chuyển đổi số doanh nghiệp, đảm bảo chất lượng trên web dashboard, ứng dụng di động và hệ thống thương mại điện tử.",
+          responsibilities: [
+            "Thiết kế test case thủ công (Functional, UI/UX, Localization, Edge Cases) từ tài liệu SRS và thiết kế Figma.",
+            "Thực thi kiểm thử, báo lỗi và xác minh bản sửa lỗi qua ClickUp trên các bản phát hành web và mobile.",
+            "Thực hiện regression testing và phối hợp trực tiếp với lập trình viên để đảm bảo chất lượng release.",
+          ],
+          projectsLabel: "Sản phẩm đã kiểm thử",
+          products: [
+            {
+              name: "InsideSync (Web & Mobile App)",
+              href: "https://dashboard-dev.insidesync.ai",
+              scope:
+                "Kiểm thử các module Calendar, AI Logics, Health, Health Circle, Onboarding, Profile, trạng thái Offline và giao diện mới.",
+            },
+            {
+              name: "Golf E-Commerce Storefront",
+              href: "https://golf-ecommerce.pages.dev/shop",
+              scope:
+                "Kiểm thử UI/UX, luồng mua hàng/thanh toán và đồng bộ dữ liệu giữa Contentful CMS, Shopify và storefront.",
+            },
+            {
+              name: "BDX - Cổng Hỗ trợ Chuyển đổi số Doanh nghiệp",
+              href: "https://bdx.tkstandardtech.com/",
+              scope:
+                "Kiểm thử UI/UX và các luồng chính gồm Công cụ đánh giá chuyển đổi số, Giải pháp & Nền tảng, Tin tức & Câu chuyện, Tìm kiếm, Đăng nhập/Đăng ký và đa ngôn ngữ.",
+            },
+          ],
+          tools: [
+            "Manual Testing",
+            "ClickUp",
+            "Figma",
+            "Phân tích SRS",
+            "Regression Testing",
+            "Web & Mobile QA",
+          ],
+        },
+      ],
+    },
     techStack: {
       label: "Công nghệ của mình",
       title: "Công cụ & công nghệ mình sử dụng",
@@ -292,6 +412,24 @@ export const translations = {
       title: "Các dự án gần đây",
       description:
         "Khám phá những dự án gần đây thể hiện kỹ năng phát triển và kiểm thử phần mềm của mình.",
+    },
+    github: {
+      title: "Thống kê GitHub",
+      chartTitle: "Hoạt động đóng góp theo tháng",
+      chartPeriod: "451 đóng góp · 2026",
+      contributionsLabel: "Đóng góp (12 tháng qua)",
+      projectsLabel: "Dự án",
+      coreStackLabel: "Trọng tâm chuyên môn",
+      coreStackValue: "Manual Testing · Postman · Next.js · NestJS",
+      languagesTitle: "Ngôn ngữ sử dụng nhiều nhất",
+      viewProfile: "Xem hồ sơ GitHub đầy đủ",
+      scrollDetails: "Cuộn xuống chi tiết",
+      levels: {
+        peak: "Cao nhất",
+        high: "Cao",
+        moderate: "Trung bình",
+        low: "Thấp",
+      },
     },
     certifications: {
       label: "Thành tích",

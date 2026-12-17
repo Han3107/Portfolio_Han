@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FEATURED_PROJECTS } from "@/lib/constants";
 import { ExternalLink } from "lucide-react";
 import { useLanguage } from "@/components/providers/LanguageProvider";
@@ -20,7 +21,7 @@ const allProjects = [
     descriptionVi: "Website portfolio TypeScript giới thiệu thông tin cá nhân, kỹ năng, dự án và thông tin liên hệ.",
     tags: ["TypeScript", "Next.js", "Portfolio"],
     tagsVi: ["TypeScript", "Next.js", "Portfolio"],
-    image: "/images/projects/portfolio.jpg",
+    image: "",
     href: "https://github.com/Han3107/Portfolio_Han",
   },
   {
@@ -29,7 +30,7 @@ const allProjects = [
     descriptionVi: "Dự án ứng dụng chat bằng Java, tìm hiểu luồng nhắn tin, mô hình client-server và giao tiếp thời gian thực.",
     tags: ["Java", "Chat App", "Networking"],
     tagsVi: ["Java", "Chat App", "Networking"],
-    image: "/images/projects/chat.jpg",
+    image: "",
     href: "https://github.com/Han3107/WEB_CHAT",
   },
 ];
@@ -68,7 +69,8 @@ export default function ProjectsPage() {
                     ? project.githubLinks
                     : [{ label: "GitHub", href: project.href }];
                 const projectTitle =
-                  "displayTitle" in project ? project.displayTitle : project.title;
+                  ("displayTitle" in project && project.displayTitle) ||
+                  project.title;
                 const projectDescription =
                   locale === "vi" && "descriptionVi" in project
                     ? project.descriptionVi
@@ -83,9 +85,23 @@ export default function ProjectsPage() {
                   >
                     {/* Image */}
                     <div className="relative h-52 overflow-hidden bg-gradient-to-br from-[var(--surface)] to-[var(--background)]">
-                      <div className="absolute inset-0 flex items-center justify-center">
-                      </div>
-                      <div className="absolute inset-0 bg-[var(--accent)]/0 transition-colors duration-500 group-hover:bg-[var(--accent)]/10 flex items-center justify-center gap-3">
+                      {project.image ? (
+                        <Image
+                          src={project.image}
+                          alt={projectTitle}
+                          fill
+                          unoptimized
+                          sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--accent)]/15 via-[var(--surface)] to-[var(--background)] px-6 text-center">
+                          <span className="text-lg font-bold tracking-tight text-[var(--accent-cyan)]">
+                            {projectTitle}
+                          </span>
+                        </div>
+                      )}
+                      <div className="absolute inset-0 z-10 bg-[var(--accent)]/0 transition-colors duration-500 group-hover:bg-[var(--accent)]/20 flex items-center justify-center gap-3">
                         {"liveHref" in project && project.liveHref ? (
                           <a
                             href={project.liveHref}

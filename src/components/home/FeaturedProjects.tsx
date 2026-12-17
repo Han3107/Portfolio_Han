@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { FEATURED_PROJECTS } from "@/lib/constants";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
@@ -48,7 +49,8 @@ export default function FeaturedProjects() {
                   ? project.githubLinks
                   : [{ label: "GitHub", href: project.href }];
               const projectTitle =
-                "displayTitle" in project ? project.displayTitle : project.title;
+                ("displayTitle" in project && project.displayTitle) ||
+                project.title;
               const projectDescription =
                 locale === "vi" && "descriptionVi" in project
                   ? project.descriptionVi
@@ -61,12 +63,18 @@ export default function FeaturedProjects() {
                   key={i}
                   className="group relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)]/30 no-underline backdrop-blur-sm transition-all duration-500 hover:border-[var(--accent-soft)] hover:-translate-y-2 hover:shadow-2xl hover:shadow-[var(--accent)]/10"
                 >
-                  {/* Image Placeholder */}
+                  {/* Image Preview */}
                   <div className="relative h-48 overflow-hidden bg-gradient-to-br from-[var(--surface)] to-[var(--background)]">
-                    <div className="absolute inset-0 flex items-center justify-center">
-                    </div>
+                    <Image
+                      src={project.image}
+                      alt={projectTitle}
+                      fill
+                      unoptimized
+                      sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
                     {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-[var(--accent)]/0 transition-colors duration-500 group-hover:bg-[var(--accent)]/20 flex items-center justify-center gap-3">
+                    <div className="absolute inset-0 z-10 bg-[var(--accent)]/0 transition-colors duration-500 group-hover:bg-[var(--accent)]/25 flex items-center justify-center gap-3">
                       {githubLinks.map((link, linkIndex) => (
                         <a
                           key={link.href}

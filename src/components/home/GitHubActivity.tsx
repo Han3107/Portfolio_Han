@@ -1,21 +1,30 @@
 "use client";
 
+import { useState } from "react";
 import { ArrowDown, ArrowRight, TrendingUp } from "lucide-react";
 import { useScrollReveal } from "@/hooks/useScrollReveal";
+import { useLanguage } from "@/components/providers/LanguageProvider";
 
-const monthlyCommits = [
-  { month: "Jun", value: 22 },
-  { month: "Jul", value: 25 },
-  { month: "Aug", value: 18 },
-  { month: "Sep", value: 16 },
-  { month: "Oct", value: 23 },
-  { month: "Nov", value: 30 },
-  { month: "Dec", value: 36 },
-  { month: "Jan", value: 38 },
-  { month: "Feb", value: 45 },
-  { month: "Mar", value: 32 },
-  { month: "Apr", value: 26 },
-  { month: "May", value: 18 },
+type ActivityLevel = "peak" | "high" | "moderate" | "low";
+
+// Relative monthly intensity trend mapped from 2026 GitHub contribution heatmap (451 total)
+const monthlyActivity: Array<{
+  month: string;
+  intensity: number;
+  level: ActivityLevel;
+}> = [
+  { month: "Jan", intensity: 45, level: "moderate" },
+  { month: "Feb", intensity: 14, level: "low" },
+  { month: "Mar", intensity: 72, level: "high" },
+  { month: "Apr", intensity: 85, level: "high" },
+  { month: "May", intensity: 100, level: "peak" },
+  { month: "Jun", intensity: 28, level: "low" },
+  { month: "Jul", intensity: 10, level: "low" },
+  { month: "Aug", intensity: 12, level: "low" },
+  { month: "Sep", intensity: 18, level: "low" },
+  { month: "Oct", intensity: 48, level: "moderate" },
+  { month: "Nov", intensity: 82, level: "high" },
+  { month: "Dec", intensity: 64, level: "moderate" },
 ];
 
 const languageColors = [
@@ -45,39 +54,53 @@ function GithubIcon({ size = 18 }: { size?: number }) {
 }
 
 function MonthlyCommitChart() {
+  const { t } = useLanguage();
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
   const chartWidth = 960;
   const chartHeight = 230;
   const paddingX = 24;
-  const topY = 40;
+  const topY = 42;
   const baselineY = 168;
-  const maxValue = Math.max(...monthlyCommits.map((item) => item.value));
-  const minValue = Math.min(...monthlyCommits.map((item) => item.value));
+  const maxValue = Math.max(...monthlyActivity.map((item) => item.intensity));
+  const minValue = Math.min(...monthlyActivity.map((item) => item.intensity));
   const valueRange = Math.max(maxValue - minValue, 1);
-  const peakIndex = monthlyCommits.findIndex((item) => item.value === maxValue);
-  const points = monthlyCommits.map((item, index) => {
+  const peakIndex = monthlyActivity.findIndex((item) => item.intensity === maxValue);
+
+  const points = monthlyActivity.map((item, index) => {
     const x =
       paddingX +
-      (index / (monthlyCommits.length - 1)) * (chartWidth - paddingX * 2);
-    const y = baselineY - ((item.value - minValue) / valueRange) * (baselineY - topY);
+      (index / (monthlyActivity.length - 1)) * (chartWidth - paddingX * 2);
+    const y =
+      baselineY - ((item.intensity - minValue) / valueRange) * (baselineY - topY);
 
     return { ...item, x, y };
   });
+
   const linePath = points
     .map((point, index) => `${index === 0 ? "M" : "L"} ${point.x} ${point.y}`)
     .join(" ");
-  const peak = points[peakIndex];
+
+  const activeIndex = hoveredIndex ?? peakIndex;
+  const activePoint = points[activeIndex];
+
+  const scrollToDetails = () => {
+    document
+      .getElementById("github-details")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   return (
     <div className="rounded-[8px] border border-[var(--border)] bg-[var(--github-card-bg)] p-6 shadow-sm reveal lg:p-8">
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <TrendingUp size={22} className="text-[var(--foreground)]" />
           <h3 className="text-lg font-semibold text-[var(--foreground)] sm:text-xl">
-            Monthly Commit Activity
+            {t.github.chartTitle}
           </h3>
         </div>
         <span className="shrink-0 text-sm font-semibold text-[var(--muted)] sm:text-base">
-          Last 12 months
+          {t.github.chartPeriod}
         </span>
       </div>
 
@@ -86,7 +109,7 @@ function MonthlyCommitChart() {
           viewBox={`0 0 ${chartWidth} ${chartHeight}`}
           className="h-[260px] min-w-[760px] overflow-visible"
           role="img"
-          aria-label="Monthly commit activity for the last 12 months"
+          aria-label={t.github.chartTitle}
         >
           <line
             x1={paddingX}
@@ -105,23 +128,38 @@ function MonthlyCommitChart() {
             strokeWidth="4"
           />
           {points.map((point, index) => {
-            const isPeak = index === peakIndex;
+            const isHighlighted = index === activeIndex;
 
             return (
-              <g key={point.month}>
+              <g
+                key={point.month}
+                className="cursor-pointer"
+                onMouseEnter={() => setHoveredIndex(index)}
+                onMouseLeave={() => setHoveredIndex(null)}
+              >
                 <circle
                   cx={point.x}
                   cy={point.y}
-                  r={isPeak ? 8 : 4.5}
+                  r={18}
+                  fill="transparent"
+                />
+                <circle
+                  cx={point.x}
+                  cy={point.y}
+                  r={isHighlighted ? 8 : 4.5}
                   fill="var(--accent)"
                   stroke="var(--github-card-bg)"
-                  strokeWidth={isPeak ? 4 : 2}
+                  strokeWidth={isHighlighted ? 4 : 2}
                 />
                 <text
                   x={point.x}
                   y={baselineY + 36}
                   textAnchor="middle"
-                  className="fill-[var(--muted)] text-sm font-semibold"
+                  className={
+                    isHighlighted
+                      ? "fill-[var(--foreground)] text-sm font-bold"
+                      : "fill-[var(--muted)] text-sm font-semibold"
+                  }
                 >
                   {point.month}
                 </text>
@@ -129,12 +167,12 @@ function MonthlyCommitChart() {
             );
           })}
           <text
-            x={peak.x}
-            y={peak.y - 14}
+            x={activePoint.x}
+            y={activePoint.y - 16}
             textAnchor="middle"
-            className="fill-[var(--foreground)] text-base font-bold"
+            className="fill-[var(--foreground)] text-sm font-bold"
           >
-            {peak.value}
+            {`${activePoint.month} · ${t.github.levels[activePoint.level]}`}
           </text>
         </svg>
       </div>
@@ -142,8 +180,9 @@ function MonthlyCommitChart() {
       <div className="mt-1 flex justify-end">
         <button
           type="button"
+          onClick={scrollToDetails}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-elevated)] text-[var(--foreground)] shadow-lg shadow-black/10 transition hover:border-[var(--accent-cyan)] hover:text-[var(--accent-cyan)]"
-          aria-label="Scroll to details"
+          aria-label={t.github.scrollDetails}
         >
           <ArrowDown size={20} />
         </button>
@@ -187,6 +226,7 @@ function LanguageLegend() {
 
 export default function GitHubActivity() {
   useScrollReveal();
+  const { t } = useLanguage();
 
   return (
     <section className="relative overflow-hidden border-b border-[var(--border)] bg-[var(--background)] py-16 lg:py-24">
@@ -201,38 +241,40 @@ export default function GitHubActivity() {
             <span className="h-5 w-1.5 rounded-full bg-[#4988C4]" />
           </div>
           <h2 className="text-3xl font-semibold text-[var(--foreground)]">
-            GitHub Stats
+            {t.github.title}
           </h2>
         </div>
 
         <MonthlyCommitChart />
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-2">
+        <div id="github-details" className="mt-8 grid gap-8 lg:grid-cols-2">
           <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)]/72 p-6 shadow-sm backdrop-blur-sm reveal lg:p-10">
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface-cream)]/60 p-6 text-center">
-                <p className="text-4xl font-bold text-[var(--accent)]">300+</p>
-                <p className="mt-2 text-[var(--muted)]">Commits</p>
+                <p className="text-4xl font-bold text-[var(--accent)]">451</p>
+                <p className="mt-2 text-[var(--muted)]">
+                  {t.github.contributionsLabel}
+                </p>
               </div>
               <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface-cream)]/60 p-6 text-center">
                 <p className="text-4xl font-bold text-[var(--accent-cyan)]">10+</p>
-                <p className="mt-2 text-[var(--muted)]">Projects</p>
+                <p className="mt-2 text-[var(--muted)]">{t.github.projectsLabel}</p>
               </div>
             </div>
 
             <div className="mt-10 text-center">
               <p className="text-sm font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
-                Core Stack
+                {t.github.coreStackLabel}
               </p>
               <p className="mt-4 text-xl font-bold text-transparent bg-gradient-to-r from-[var(--accent)] via-[var(--accent-cyan)] to-[#1C4D8D] bg-clip-text">
-                NestJS - Next.js - PostgreSQL
+                {t.github.coreStackValue}
               </p>
             </div>
           </div>
 
           <div className="rounded-[8px] border border-[var(--border)] bg-[var(--surface)]/72 p-6 shadow-sm backdrop-blur-sm reveal lg:p-10">
             <h3 className="mb-8 text-3xl font-semibold text-[var(--foreground)]">
-              Most Used Languages
+              {t.github.languagesTitle}
             </h3>
             <LanguageLegend />
           </div>
@@ -246,7 +288,7 @@ export default function GitHubActivity() {
             className="inline-flex h-14 items-center justify-center gap-4 rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-8 text-sm font-bold text-[var(--foreground)] no-underline shadow-sm transition hover:border-[var(--accent-cyan)] hover:bg-[var(--surface-cream)]"
           >
             <GithubIcon size={22} />
-            View Full Profile on GitHub
+            {t.github.viewProfile}
             <ArrowRight size={18} />
           </a>
         </div>

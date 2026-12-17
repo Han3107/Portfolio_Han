@@ -1,6 +1,7 @@
 "use client";
 
 import { Code2, Database, Monitor, Server, Smartphone, Wrench } from "lucide-react";
+import WorkExperience from "@/components/home/WorkExperience";
 import { useLanguage } from "@/components/providers/LanguageProvider";
 
 const skillIcons = [
@@ -55,6 +56,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Work Experience */}
+      <WorkExperience />
 
       {/* Education Timeline */}
       <section className="border-b border-[var(--border)] bg-[var(--background)] py-16 lg:py-24">

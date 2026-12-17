@@ -1,5 +1,6 @@
-﻿import HeroSection from "@/components/home/HeroSection";
+import HeroSection from "@/components/home/HeroSection";
 import AboutPreview from "@/components/home/AboutPreview";
+import WorkExperience from "@/components/home/WorkExperience";
 import TechStack from "@/components/home/TechStack";
 import FeaturedProjects from "@/components/home/FeaturedProjects";
 import GitHubActivity from "@/components/home/GitHubActivity";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <HeroSection />
       <AboutPreview />
+      <WorkExperience />
       <TechStack />
       <FeaturedProjects />
       <GitHubActivity />

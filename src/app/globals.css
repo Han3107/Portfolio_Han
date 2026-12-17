@@ -575,6 +575,7 @@ body {
 
 .btn-primary:hover {
   background: var(--foreground);
+  color: var(--background);
   border-color: var(--accent);
 }
 

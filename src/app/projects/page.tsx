@@ -16,6 +16,21 @@ function GithubIcon({ size = 18 }: { size?: number }) {
 const allProjects = [
   ...FEATURED_PROJECTS,
   {
+    title: "Marketplace - Upwork",
+    description:
+      "A marketplace web application inspired by Upwork, covering freelancer profiles, service discovery, hiring flows, and project collaboration features.",
+    descriptionVi:
+      "Ứng dụng marketplace lấy cảm hứng từ Upwork, gồm hồ sơ freelancer, tìm kiếm dịch vụ, quy trình thuê và cộng tác dự án.",
+    tags: ["Marketplace", "Web App", "Full Stack"],
+    tagsVi: ["Marketplace", "Web App", "Full Stack"],
+    image: "/images/projects/freelancer-marketplace.jpg",
+    href: "https://github.com/manhhuy140805/TMDT-FE",
+    githubLinks: [
+      { label: "Frontend", href: "https://github.com/manhhuy140805/TMDT-FE" },
+      { label: "Backend", href: "https://github.com/manhhuy140805/TMDT-BE" },
+    ],
+  },
+  {
     title: "Portfolio_Han",
     description: "A TypeScript portfolio website presenting personal information, skills, projects, and contact details.",
     descriptionVi: "Website portfolio TypeScript giới thiệu thông tin cá nhân, kỹ năng, dự án và thông tin liên hệ.",
@@ -92,7 +107,7 @@ export default function ProjectsPage() {
                           fill
                           unoptimized
                           sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                          className="object-cover transition-transform duration-500 group-hover:scale-105"
+                          className={`transition-transform duration-500 group-hover:scale-105 ${"logo" in project && project.logo ? "object-contain p-4" : "object-cover"}`}
                         />
                       ) : (
                         <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-[var(--accent)]/15 via-[var(--surface)] to-[var(--background)] px-6 text-center">
@@ -142,6 +157,21 @@ export default function ProjectsPage() {
                       <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] line-clamp-3">
                         {projectDescription}
                       </p>
+                      {"contributions" in project && project.contributions && (
+                        <details className="mt-3 text-sm">
+                          <summary className="cursor-pointer font-medium text-[var(--accent-cyan)]">
+                            {locale === "vi" ? "Phần mình phụ trách" : "My contributions"}
+                          </summary>
+                          <dl className="mt-3 space-y-3">
+                            {project.contributions[locale].map(([area, detail]) => (
+                              <div key={area}>
+                                <dt className="font-semibold">{area}</dt>
+                                <dd className="mt-1 leading-relaxed text-[var(--muted)]">{detail}</dd>
+                              </div>
+                            ))}
+                          </dl>
+                        </details>
+                      )}
                       <div className="mt-4 flex flex-wrap gap-2">
                         {projectTags.map((tag) => (
                           <span key={tag} className="rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1 text-xs text-[var(--muted)]">

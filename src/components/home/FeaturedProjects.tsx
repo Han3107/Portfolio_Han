@@ -71,7 +71,7 @@ export default function FeaturedProjects() {
                       fill
                       unoptimized
                       sizes="(min-width: 1024px) 380px, (min-width: 768px) 50vw, 100vw"
-                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      className={`transition-transform duration-500 group-hover:scale-105 ${"logo" in project && project.logo ? "object-contain p-4" : "object-cover"}`}
                     />
                     {/* Hover overlay */}
                     <div className="absolute inset-0 z-10 bg-[var(--accent)]/0 transition-colors duration-500 group-hover:bg-[var(--accent)]/25 flex items-center justify-center gap-3">

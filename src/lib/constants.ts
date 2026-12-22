@@ -43,7 +43,7 @@ export const TECH_STACK: TechItem[] = [
     name: "JavaScript",
     level: "Intermediate",
     color: "var(--tech-js)",
-    icon: "M3 3h18v18H3V3zm9.7 13.7c.4.7 1 1.2 2.1 1.2 1 0 1.6-.5 1.6-1.2 0-.8-.6-1.1-1.7-1.6l-.6-.3c-1.7-.7-2.8-1.6-2.8-3.5 0-1.7 1.3-3 3.4-3 1.5 0 2.5.5 3.3 1.9l-1.8 1.1c-.4-.7-.8-1-1.5-1s-1.1.4-1.1 1c0 .7.4.9 1.5 1.4l.6.3c2 .9 3.1 1.8 3.1 3.7 0 2.1-1.7 3.3-3.9 3.3s-3.6-1-4.3-2.4l2.1-.9zm-8.2.2c.3.5.6 1 1.4 1 .8 0 1.3-.3 1.3-1.5V8.5h2.3v8c0 2.4-1.4 3.5-3.4 3.5-1.8 0-2.9-.9-3.4-2.1l1.8-1z",
+    icon: "M0 0v24h24V0H0z M13.3 18.7c0 2.5-1.5 3.6-3.6 3.6-1.9 0-3-1-3.6-2.2l1.9-1.2c.4.7.8 1.3 1.7 1.3.9 0 1.4-.4 1.4-1.6v-7.4h2.2z M16.3 18.9c.5.8 1.1 1.4 2.3 1.4 1 0 1.6-.5 1.6-1.2 0-.8-.6-1.1-1.7-1.6l-.6-.3c-1.7-.7-2.8-1.6-2.8-3.5 0-1.7 1.3-3 3.4-3 1.5 0 2.5.5 3.3 1.9L20 13.7c-.4-.7-.8-1-1.5-1s-1.1.4-1.1 1c0 .7.4.9 1.5 1.4l.6.3c2 .9 3.1 1.8 3.1 3.7 0 2.1-1.7 3.3-3.9 3.3s-3.6-1-4.3-2.4z",
   },
   // Frameworks & Libraries
   {
@@ -216,6 +216,32 @@ export const SOCIAL_LINKS = [
 // Featured Projects
 export const FEATURED_PROJECTS = [
   {
+    title: "Score Up",
+    description: "A course project where learners can sit TOEIC practice tests, build study sets, and share materials.",
+    descriptionVi: "Đồ án môn học giúp người học thi thử TOEIC, tự tạo học phần và chia sẻ học liệu.",
+    tags: ["Course Project", "TOEIC", "MongoDB"],
+    tagsVi: ["Đồ án môn học", "TOEIC", "MongoDB"],
+    image: "/images/projects/score-up.png",
+    logo: true,
+    href: "https://score-up-nextjs.vercel.app/",
+    liveHref: "https://score-up-nextjs.vercel.app/",
+    githubLinks: [],
+    contributions: {
+      vi: [
+        ["Thư viện đề và phòng thi", "Quản lý danh mục và đề TOEIC, lưu câu hỏi lồng trong từng tài liệu đề thi trên MongoDB. Xây dựng giao diện chọn đáp án, chuyển câu, tự động lưu và khôi phục bài đang làm. Khi nộp bài, người học nhận điểm, xem lời giải và tra lại lịch sử thi."],
+        ["Không gian cá nhân và học liệu cộng đồng", "Xây dựng chức năng tạo, sửa, xóa thư mục và học phần cá nhân. Người học có thể công khai học phần, khám phá và đánh dấu học liệu, quản lý thẻ từ, câu hỏi, bài đọc và nhập từ vựng hoặc câu hỏi theo lô."],
+        ["Chế độ luyện tập", "Xây dựng các chế độ lật thẻ từ có phát âm, làm trắc nghiệm, ghép thẻ và luyện đọc hiểu TOEIC theo nội dung học phần."],
+        ["Công cụ ngôn ngữ và AI", "Tích hợp tra từ, phiên âm IPA và dịch hai chiều, có bộ nhớ đệm cho kết quả tra cứu. Tích hợp AI để người soạn đề tạo phương án nhiễu và bài đọc TOEIC."],
+      ],
+      en: [
+        ["Test library and exam room", "Managed TOEIC test categories and stored questions as embedded documents in MongoDB. Built answer selection, question navigation, autosave, and resume. Added scoring on submission, answer explanations, and attempt history."],
+        ["Personal and shared study materials", "Built tools to create, edit, and delete folders and study sets. Learners can publish sets, discover and bookmark materials, manage flashcards, questions, and passages, and import vocabulary and questions in bulk."],
+        ["Practice modes", "Built flashcard review with pronunciation audio, multiple-choice quizzes, matching exercises, and TOEIC reading practice using study set content."],
+        ["Language and AI tools", "Integrated dictionary and IPA lookups, two-way translation, and lookup caching. Integrated AI tools for test authors to generate distractors and TOEIC reading passages."],
+      ],
+    },
+  },
+  {
     title: "GGZone-WNC",
     description:
       "A team web project for a gaming-focused platform, featuring user flows, authentication screens, and deployed full-stack delivery.",
@@ -223,7 +249,8 @@ export const FEATURED_PROJECTS = [
       "Dự án web nhóm cho nền tảng game, gồm luồng người dùng, màn hình xác thực và triển khai full-stack.",
     tags: ["Team Project", "Web App", "Full Stack"],
     tagsVi: ["Dự án nhóm", "Web App", "Full Stack"],
-    image: "/images/projects/ggzone.jpg",
+    image: "/images/projects/ggzone.png",
+    logo: true,
     href: "https://github.com/manhhuy140805/GGZone-WNC",
     liveHref: "https://ggzone-kappa.vercel.app/login",
   },
@@ -235,23 +262,8 @@ export const FEATURED_PROJECTS = [
       "Dự án nhóm quản lý cây xanh đô thị tại Đà Nẵng, tập trung vào quản lý dữ liệu, quy trình quản trị và triển khai thực tế.",
     tags: ["Team Project", "Management", "Web App"],
     tagsVi: ["Dự án nhóm", "Quản lý", "Web App"],
-    image: "/images/projects/da-nang-tree-management.jpg",
+    image: "/images/projects/da-nang-tree-management.png",
     href: "https://github.com/NguyenHuuDinh135/225DAPM_Nhom9",
     displayTitle: "Qu\u1ea3n l\u00fd c\u00e2y xanh \u0110\u00e0 N\u1eb5ng",
-  },
-  {
-    title: "Marketplace - Upwork",
-    description:
-      "A marketplace web application inspired by Upwork, covering freelancer profiles, service discovery, hiring flows, and project collaboration features.",
-    descriptionVi:
-      "Ứng dụng marketplace lấy cảm hứng từ Upwork, gồm hồ sơ freelancer, tìm kiếm dịch vụ, quy trình thuê và cộng tác dự án.",
-    tags: ["Marketplace", "Web App", "Full Stack"],
-    tagsVi: ["Marketplace", "Web App", "Full Stack"],
-    image: "/images/projects/freelancer-marketplace.jpg",
-    href: "https://github.com/manhhuy140805/TMDT-FE",
-    githubLinks: [
-      { label: "Frontend", href: "https://github.com/manhhuy140805/TMDT-FE" },
-      { label: "Backend", href: "https://github.com/manhhuy140805/TMDT-BE" },
-    ],
   },
 ];
